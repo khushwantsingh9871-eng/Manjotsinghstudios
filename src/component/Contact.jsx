@@ -1,8 +1,5 @@
-import React, { useState } from 'react';
 import { useContext,useEffect} from 'react'
 import UserContext from '../context/userContext.jsx'
-import insta from '../assets/1/instagram.png'
-import whatsapp from '../assets/1/whatsapp.png'
 
 
 function Contact() {

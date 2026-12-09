@@ -12,17 +12,63 @@ export const PORTFOLIO_QUERY = `{
   "parts": *[_type == "parts"][0]{
           Film,
           Music,
-          Mixing
+          Mixing,
+          background
         },
   "Films": *[_type == "Films"][0]{
-          bubbleImg
-  },
+          img,
+          
+        },
+  "music": *[_type == "music"][0]{
+          img1,
+          img2,
+          img3,
+          background
+        },
+  "mixing": *[_type == "mixing"][0]{
+          img
+        },
+  "background": *[_type == "background"][0]{
+          img1,
+          img2,
+          img3,
+          img4,
+          img5
+        },
+  "audio": *[_type == "audio"][0]{
+          img1,
+          img2,
+          img3,
+          img4,
+          img5,
+          img6,
+          img7,
+          img8,
+          img9,
+          img10,
+          img11
+        },
+  "projects": *[_type == "projects"][0]{
+          img1,
+          img2,
+          img3,
+        },  
+  "coaching": *[_type == "coaching"][0]{
+          img1,
+          img2,
+          description
+        },            
+  "last": *[_type == "last"][0]{
+          img,
+          backgroundImg,
+          
+        },         
+
 
       
 
 }`;
 
-//   "music": *[_type == "musicProject"],
 //   "films": *[_type == "filmProject"],
 //   "services": *[_type == "service"],
 //   "testimonials": *[_type == "testimonial"],

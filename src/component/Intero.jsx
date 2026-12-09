@@ -1,10 +1,9 @@
 import React,{useContext,useEffect,useState} from 'react'
-import img from '../assets/1/bg.png'
-import img2 from '../assets/1/top.png'
-import arow from '../assets/1/arowright.png'
-import overlayarow from '../assets/1/element.png'
-import anmol from '../assets/1/anmol.png'
-import insta from '../assets/11/insta.png'
+import img2 from '../webP Static/Intero/topP.webp'
+import arow from '../webP Static/Intero/arowright.webp'
+import overlayarow from '../webP Static/Intero/element.webp'
+import anmol from '../webP Static/Intero/anmol.webp'
+import insta from '../webP Static/Intero/instagram.webp'
 import up from '../assets/1/up.png'
 import Contact from './Contact'
 
@@ -250,12 +249,13 @@ const siteSettings = data.siteSettings
             gap-3
             max-lg:translate-y-8
             sm:gap-4
-
+            
+            
             md:gap-5
 
             lg:w-[280px]
             lg:items-end
-            lg:gap-16
+            lg:gap-12
             lg:pr-4
 
             xl:w-[300px]
@@ -279,7 +279,7 @@ const siteSettings = data.siteSettings
               alt=""
             />
             {['About', 'Services', 'Projects', 'Coaching', 'Contact'].map((item,index) => (
-              <button
+              <button 
                 key={item}   
                 
                 onClick={() =>{
@@ -329,7 +329,7 @@ const siteSettings = data.siteSettings
                   duration-300
                   hover:bg-white
                   hover:text-black
-
+                
                   sm:text-lg
 
                   md:py-2.5

@@ -44,3 +44,6 @@ build/
 *.zip
 "@ | Out-File -Encoding utf8 .gitignore
 
+src/assets
+src/1
+

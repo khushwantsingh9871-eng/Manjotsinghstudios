@@ -1,26 +1,54 @@
-import React from 'react'
-import bg from '../assets/3/bg.png'
-import overlay from '../assets/10/overlay.png'
-import star from '../assets/3/blurstar.png'
-import img1 from '../assets/3/img1.png'
-import img2 from '../assets/3/img2.png'
-import img3 from '../assets/3/img3.png'
-import arowup from '../assets/3/arowup.png'
+import bg from '../webP Static/Parts/bg.webp'
+import overlay from '../webP Static/Parts/overlay.webp'
+
+import arowup from '../webP Static/Parts/arowup.webp'
 
 import { usePortfolio } from '../context/PortfolioContext'
 
-import { sanityClient } from '../lib/sanity'
-import imageUrlBuilder from '@sanity/image-url'
+// import { sanityClient } from '../lib/sanity'
+// import imageUrlBuilder from '@sanity/image-url'
 
-const builder = imageUrlBuilder(sanityClient)
-function urlFor(source){
-  return builder.image(source)
+// const builder = imageUrlBuilder(sanityClient)
+// function urlFor(source){
+//   return builder.image(source)
+// }
+import { sanityClient } from '../lib/sanity';
+import imageUrlBuilder from '@sanity/image-url';
+
+const builder = imageUrlBuilder(sanityClient);
+
+export function urlFor(source) {
+  return builder.image(source);
 }
+
 
 function Parts() {
   
   const{data,loading,error} = usePortfolio()
-  
+      if (loading) {
+        return (
+          <div className="min-h-screen flex items-center justify-center bg-black text-white">
+            Loading About Section...
+          </div>
+        );
+      }
+
+      if (error) {
+        return (
+          <div className="min-h-screen flex items-center justify-center bg-black text-white">
+            {error}
+          </div>
+        );
+      }
+
+      if (!data.manjot) {
+        return (
+          <div className="min-h-screen flex items-center justify-center bg-black text-white">
+            No About Section found. Create and publish one in Sanity Studio.
+          </div>
+        );
+      }
+      const mixing = data.mixing
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-black text-white">

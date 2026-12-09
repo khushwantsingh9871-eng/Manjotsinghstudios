@@ -1,9 +1,7 @@
 import React,{useEffect,useState} from 'react'
-import bg from '../assets/2/bg.png'
-import overlay from '../assets/2/overlay.png'
-import line from '../assets/2/line.png'
-import img from '../assets/2/img.png'
-import hello from '../assets/2/helloimg.png'
+import overlay from '../webP Static/Manjot/overlay.webp'
+import line from '../webP Static/Manjot/line.webp'
+import hello from '../webP Static/Manjot/hello.webp'
 import AboutPopup from './AboutPopup';
 
 import { sanityClient } from '../lib/sanity';
@@ -94,7 +92,7 @@ function Manjot() {
           decoding="async"
         />
         <img
-          className="absolute inset-0  w-full h-full object-cover opacity-70"
+          className="absolute inset-0 z-20 w-full  h-full object-cover opacity-70"
           src={line}
           alt=""
           loading="lazy"

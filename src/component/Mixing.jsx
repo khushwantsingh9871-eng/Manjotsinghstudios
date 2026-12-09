@@ -1,11 +1,45 @@
-import React from 'react'
-import bg from '../assets/4/overlay.png'
-import anmol from '../assets/1/anmol.png'
-import img from '../assets/6/img.png'
-import headphone from '../assets/6/headphone.png'
-import speaker from '../assets/6/speaker.png'
+import bg from '../webP Static/Films/overlay.webp'
+import anmol from '../webP Static/Intero/anmol.webp'
+import headphone from '../webP Static/Mixing/headphone.webp'
+import speaker from '../webP Static/Mixing/speaker.webp'
 
+import { sanityClient } from '../lib/sanity'
+import  ImageUrlBuilder  from '@sanity/image-url'
+
+const builder =  ImageUrlBuilder(sanityClient)
+
+function urlFor(source){
+  return builder.image(source)
+}
+
+import { usePortfolio } from '../context/PortfolioContext'
 function Mixing() {
+  
+  const {data,loading,error} = usePortfolio()
+  if (loading) {
+        return (
+          <div className="min-h-screen flex items-center justify-center bg-black text-white">
+            Loading About Section...
+          </div>
+        );
+      }
+
+      if (error) {
+        return (
+          <div className="min-h-screen flex items-center justify-center bg-black text-white">
+            {error}
+          </div>
+        );
+      }
+
+      if (!data.manjot) {
+        return (
+          <div className="min-h-screen flex items-center justify-center bg-black text-white">
+            No About Section found. Create and publish one in Sanity Studio.
+          </div>
+        );
+      }
+      const music = data.music
   return (
       <div className='overflow-hidden'>
         <div className='relative w-screen h-[200px] xs:h-[300px] sm:h-[400px] md:h-[520px] lg:h-[620px] xl:h-screen 2xl:h-[900px] 3xl:h-screen' >
@@ -39,7 +73,7 @@ function Mixing() {
           {/* img */}
           <div className=' absolute w-52 xs:w-64 sm:w-80 md:w-[450px] lg:w-[550px] xl:w-[720px] 2xl:w-[830px] 3xl:w-[1000px] flex top-4 xs:top-6 sm:top-10 right-2  xs:right-4 xl:right-8 '>
 
-          <img className=' ' decoding="async" property='high' src={img} alt="" />
+          <img className=' ' decoding="async" property='high' src={urlFor(data.mixing.img)} alt="" />
           </div>
 
           {/* headphone */}
