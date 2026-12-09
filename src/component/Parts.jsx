@@ -131,7 +131,7 @@ function Parts() {
     </div>
 
     {/* Card 2 */}
-    <div className='bg-[#9999995e] flex flex-col items-center max-md:flex-row max-md:flex-row-reverse pt-6 rounded-3xl w-full sm:w-[80%] md:w-[60%] lg:w-[22%] min-h-[120px] gap-5 shadow-2xl hover:border hover:scale-105 duration-300 p-4'>
+    <div className='bg-[#9999995e] flex flex-col items-center  max-md:flex-row-reverse pt-6 rounded-3xl w-full sm:w-[80%] md:w-[60%] lg:w-[22%] min-h-[120px] gap-5 shadow-2xl hover:border hover:scale-105 duration-300 p-4'>
       
       <div className='flex flex-col max-md:w-[90%]  items-center gap-4'>
 

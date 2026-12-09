@@ -127,7 +127,7 @@ const siteSettings = data.siteSettings
           <div className="
             relative
             flex
-            hidden
+            
             w-full
             flex-1
             flex-col
@@ -167,8 +167,8 @@ const siteSettings = data.siteSettings
               flex
               items-center
               gap-3
-              hidden
-              lg:block
+              
+              
               lg:flex
               sm:top-[180px]
               sm:gap-5
