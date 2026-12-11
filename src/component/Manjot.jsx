@@ -48,36 +48,14 @@ function Manjot() {
   // const imageSrc = (source, fallback) =>
   //   source ? urlFor(source).width(1920).auto("format").url() : fallback;
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-white">
-        Loading About Section...
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-white">
-        {error}
-      </div>
-    );
-  }
-
-  if (!data.manjot) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-white">
-        No About Section found. Create and publish one in Sanity Studio.
-      </div>
-    );
-  }
+  
  const manjot= data.manjot
   return (
-    <div id="about-section" className="w-full overflow-x-hidden bg-[#00000034]">
-      <div className="relative min-h-screen w-full flex justify-center items-center px-4 py-10 md:px-8 lg:px-12">
+    <div id="about-section" className="w-full overflow-x-hidden bg-black">
+      <div className="relative w-full flex justify-center items-center px-4 py-8 sm:py-10 md:px-8 md:py-12 lg:min-h-screen lg:px-12 lg:py-10">
         {/* Backgrounds */}
         <img
-          className="absolute inset-0  w-full h-full object-cover"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover"
           src={urlFor(manjot?.background)}
           alt=""
           loading="lazy"
@@ -85,14 +63,14 @@ function Manjot() {
           property='high'
         />
         <img
-          className="absolute inset-0 bg-[#00000034] w-full h-full object-cover"
+          className="pointer-events-none absolute inset-0 bg-[#00000034] w-full h-full object-cover"
           src={overlay}
           alt=""
           loading="lazy"
           decoding="async"
         />
         <img
-          className="absolute inset-0 z-20 w-full  h-full object-cover opacity-70"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-70"
           src={line}
           alt=""
           loading="lazy"
@@ -100,39 +78,42 @@ function Manjot() {
         />
 
         {/* Content */}
-        <div className="relative z-10 w-full max-w-[90%] max-lg:flex-col-reverse *: flex flex-col lg:flex-row items-center justify-between  lg:gap-16">
+        <div className="relative z-10 w-full max-w-[90%] max-lg:flex-col-reverse flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-5 md:gap-6 lg:gap-16">
 
           {/* Left */}
-          <div className="text-white  text-center lg:text-left">
+          <div className="text-white text-center lg:text-left">
             
             <img
-              className="w-24 sm:w-28 md:w-32 lg:w-36 mx-auto lg:mx-0 translate-y-10 mb-4"
+              className="w-16 sm:w-20 md:w-24 lg:w-36 mx-auto lg:mx-0 translate-y-2 sm:translate-y-4 lg:translate-y-10 mb-1 sm:mb-2 lg:mb-4"
               src={hello}
               alt="hello"
+              loading="lazy"
+              decoding="async"
             />
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-bold leading-tight">
               I'm {' '}
               {manjot?.name}
               {/* {manjot.name} */}
             </h1>
 
-            <h2 className="mt-3 italic text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-gray-200">
+            <h2 className="mt-1.5 lg:mt-3 italic text-base sm:text-lg md:text-xl lg:text-2xl xl:text-4xl text-gray-200">
               {manjot?.role}
             </h2>
 
             {/* read more */}
-            <div className="text-white pt-2 max-lg:block hidden">
-              <p className="text-lg">
+            <div className="text-white  pt-2 max-lg:block hidden">
+              <p className='line-clamp-2'>{manjot?.shortDescription}</p>
+              {/* <p className="text-sm sm:text-base  leading-relaxed">
                 An accomplished Audio Production Specialist with over 7 years of
                 experience in the music and film industry...
-              </p>
-
-              <AboutPopup />
+              </p> */}
 
 
+
+            <AboutPopup />
             </div>
-            <div className="mt-6 text-sm text-center sm:text-base md:text-lg lg:text-xl leading-relaxed text-gray-200 max-w-3xl mx-auto lg:mx-0 max-lg:hidden block">
+            <div className="mt-6 text-sm text-center sm:text-base md:text-lg lg:text-lg leading-relaxed text-gray-200 max-w-3xl mx-auto lg:mx-0 max-lg:hidden block">
               {manjot?.shortDescription
                 .split(".")
                 .filter((line) => line.trim() !== "")
@@ -174,11 +155,13 @@ function Manjot() {
 
           {/* Right */}
           <div className="">
-            <div className="relative w-full max-w-[260px] sm:max-w-[340px] md:max-w-[430px] lg:max-w-[520px] xl:max-w-[620px]">
+            <div className="relative w-full max-w-[200px] sm:max-w-[260px] md:max-w-[320px] lg:max-w-[690px] xl:max-w-[620px] 2xl:w-[800px]">
               <div className="absolute -inset-3 sm:-inset-4 md:-inset-5 rounded-[2rem] sm:rounded-[2.5rem] lg:rounded-[3rem] shadow-2xl"></div>
               <img
                 src={urlFor(manjot?.portrait)}
                 alt="Manjot Singh"
+                loading="lazy"
+                decoding="async"
                 className="relative w-[700px]  h-auto rounded-[2rem] sm:rounded-[2.5rem] lg:rounded-[3rem] object-cover shadow-2xl"
               />
             </div>

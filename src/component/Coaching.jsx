@@ -19,38 +19,16 @@ import { usePortfolio } from '../context/PortfolioContext'
 function Coaching() {
 
     const {data,loading,error} = usePortfolio()
-        if (loading) {
-              return (
-                <div className="min-h-screen flex items-center justify-center bg-black text-white">
-                  Loading About Section...
-                </div>
-              );
-            }
-      
-            if (error) {
-              return (
-                <div className="min-h-screen flex items-center justify-center bg-black text-white">
-                  {error}
-                </div>
-              );
-            }
-      
-            if (!data.manjot) {
-              return (
-                <div className="min-h-screen flex items-center justify-center bg-black text-white">
-                  No About Section found. Create and publish one in Sanity Studio.
-                </div>
-              );
-            }
+        
             const coachingData = data.coaching
 
   return (
     <div id='coaching' className='overflow-hidden'>
         <div className='relative flex justify-center items-center w-full h-[240px] xs:h-[300px] sm:h-[400px] md:h-[520px] lg:h-[620px] xl:h-[800px] 2xl:h-[1200px] 3xl:h-screen'>
 
-            <img className='bg-black absolute top-0 left-0 w-full h-full' src={bg} alt="" />
-            <img className='absolute w-[15%] top-4 left-2' src={anmol} alt="" />
-                <img className='absolute top-4 w-[35%]  z-20 left-1/4 -translate-x-1/2' src={coaching} alt="" />
+            <img loading="lazy" decoding="async" className='bg-black absolute top-0 left-0 w-full h-full' src={bg} alt="" />
+            <img loading="lazy" decoding="async" className='absolute w-[15%] top-4 left-2' src={anmol} alt="" />
+                <img loading="lazy" decoding="async" className='absolute top-4 w-[35%]  z-20 left-1/4 -translate-x-1/2' src={coaching} alt="" />
             
             
             {/* left */}
@@ -66,8 +44,8 @@ My approach focuses on practical learning and staying up to date with industry t
 
             {/* right */}
             <div className=' h-[90%] flex justify-start items-center gap-2 -top-4 flex-col relative w-full'>
-                <img decoding="async" property='high' className='rounded-lg md:rounded-2xl xl:rounded-3xl' src={urlFor(coachingData?.img1)} alt="" />
-                <img  decoding="async" property='high' className='rounded-lg md:rounded-2xl xl:rounded-3xl' src={urlFor(coachingData?.img2)} alt="" />
+                <img loading="lazy" decoding="async" property='high' className='rounded-lg md:rounded-2xl xl:rounded-3xl' src={urlFor(coachingData?.img1)} alt="" />
+                <img loading="lazy" decoding="async" property='high' className='rounded-lg md:rounded-2xl xl:rounded-3xl' src={urlFor(coachingData?.img2)} alt="" />
             </div>
 
         </div>

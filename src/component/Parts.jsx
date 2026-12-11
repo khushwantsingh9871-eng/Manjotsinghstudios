@@ -25,53 +25,9 @@ export function urlFor(source) {
 function Parts() {
   
   const{data,loading,error} = usePortfolio()
-      if (loading) {
-        return (
-          <div className="min-h-screen flex items-center justify-center bg-black text-white">
-            Loading About Section...
-          </div>
-        );
-      }
-
-      if (error) {
-        return (
-          <div className="min-h-screen flex items-center justify-center bg-black text-white">
-            {error}
-          </div>
-        );
-      }
-
-      if (!data.manjot) {
-        return (
-          <div className="min-h-screen flex items-center justify-center bg-black text-white">
-            No About Section found. Create and publish one in Sanity Studio.
-          </div>
-        );
-      }
-      const mixing = data.mixing
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-white">
-        Loading About Section...
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-white">
-        {error}
-      </div>
-    );
-  }
-
-  if (!data.manjot) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-white">
-        No About Section found. Create and publish one in Sanity Studio.
-      </div>
-    );
-  }
+      
+      
+  
   const parts = data.parts
 
   return (
@@ -82,6 +38,7 @@ function Parts() {
     className='absolute top-0  left-0 h-full w-full  object-cover bg-[#000000f6]'
     src={bg}
     alt=""
+    loading="lazy"
     decoding="async"
     property='high'
   />
@@ -90,6 +47,7 @@ function Parts() {
     className='absolute top-0 left-0 h-full w-full object-cover'
     src={overlay}
     alt=""
+    loading="lazy"
     decoding="async"
     property='high'
   />
@@ -106,7 +64,7 @@ function Parts() {
 
         <div className='w-[90%] max-md:w-[70%] max-sm:w-[95%]  h-56 rounded-2xl  overflow-hidden max-lg:h-[40%]'>
           <img
-             decoding="async" property='high'
+             loading="lazy" decoding="async" property='high'
             className='w-full   h-full  scale-125 object-cover'
             src={urlFor(parts.Film)}
             alt=""
@@ -117,7 +75,7 @@ function Parts() {
       <div className='w-full  flex flex-col gap-4 text-sm md:text-base'>
         <div className='flex justify-between  items-center'>
           <h1>Features</h1>
-          <img decoding="async" property='high' className='w-5 h-5' src={arowup} alt="" />
+          <img loading="lazy" decoding="async" property='high' className='w-5 h-5' src={arowup} alt="" />
         </div>
 
         <ul className='flex flex-col gap-4 list-disc pl-5 font-normal max-lg:gap-1'>
@@ -139,7 +97,7 @@ function Parts() {
 
         <div className='w-[90%] max-md:w-[70%] max-sm:w-full h-56 rounded-2xl  overflow-hidden max-lg:h-[60%]'>
           <img
-            decoding="async" property='high'
+            loading="lazy" decoding="async" property='high'
             className='w-full h-full  object-cover'
             src={urlFor(parts.Music)}
             alt=""
@@ -150,7 +108,7 @@ function Parts() {
       <div className='w-full flex flex-col gap-4 text-sm md:text-base'>
         <div className='flex justify-between items-center'>
           <h1>Features</h1>
-          <img className='w-5 h-5' src={arowup} alt="" />
+          <img loading="lazy" decoding="async" className='w-5 h-5' src={arowup} alt="" />
         </div>
 
         <ul className='flex flex-col gap-4 list-disc pl-5 font-normal max-lg:gap-1'>
@@ -174,6 +132,8 @@ function Parts() {
 
         <div className='w-[90%] max-md:w-[70%] max-sm:w-full h-56 rounded-2xl overflow-hidden max-lg:h-[60%]'>
           <img
+            loading="lazy"
+            decoding="async"
             className='w-full h-full scale-125 object-cover'
             src={urlFor(parts.Mixing)}
             alt=""
@@ -184,7 +144,7 @@ function Parts() {
       <div className='w-full flex  flex-col gap-4 text-sm md:text-base'>
         <div className='flex justify-between items-center'>
           <h1>Features</h1>
-          <img className='w-5 h-5' src={arowup} alt="" />
+          <img loading="lazy" decoding="async" className='w-5 h-5' src={arowup} alt="" />
         </div>
 
         <ul className='flex flex-col gap-4 list-disc pl-5 font-normal max-lg:gap-1'>

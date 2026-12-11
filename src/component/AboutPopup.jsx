@@ -1,7 +1,12 @@
 import React, { useState } from 'react';
+import { usePortfolio } from '../context/PortfolioContext'
 
 function AboutPopup() {
   const [open, setOpen] = useState(false);
+
+  const {data,loading,error} = usePortfolio()
+    
+        const manjot = data.manjot
 
   return (
     <div className="text-white">
@@ -11,6 +16,7 @@ function AboutPopup() {
       {/* Read More Button */}
       <button
         onClick={() => setOpen(true)}
+        
         className="mt-4 px-5 py-2 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition"
       >
         Read More
@@ -19,16 +25,16 @@ function AboutPopup() {
       {/* Popup Modal */}
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-50  flex items-center justify-center bg-black/70 p-4"
           onClick={() => setOpen(false)}
         >
           {/* Popup box */}
           <div
-            className="relative w-full max-w-3xl max-h-[80vh] overflow-y-auto rounded-3xl bg-[#00000056] p-6 border text-white shadow-2xl"
+            className="popup-scrollbar relative w-full max-w-3xl max-h-[80vh] overflow-y-auto rounded-3xl bg-[#00000056] p-6 border text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
-            <div className='relative flex items-center justify-evenly  border-b pb-2 mb-2 border-white/30'>
+            <div className='relative flex items-center justify-between  border-b pb-2 mb-2 border-white/30'>
               
 
             <h2 className="  text-3xl font-bold  max-sm:text-xl">About Manjot Singh</h2>
@@ -40,8 +46,16 @@ function AboutPopup() {
               </button>
             </div>
 
-            <div className="space-y-4 text-base leading-relaxed">
-              <p>
+            <div className=" py-2 text-base leading-relaxed">
+              {manjot?.shortDescription
+                .split(".")
+                .filter((line) => line.trim() !== "")
+                .map((line, index) => (
+                  <p key={index}>
+                    {line.trim()}.
+                  </p>
+                ))}
+              {/* <p>
                 An accomplished Audio Production Specialist with over 7 years of
                 experience in the music and film industry. Based in the Tricity
                 area, he has worked extensively as a Film Composer, Music
@@ -65,7 +79,7 @@ function AboutPopup() {
                 Apart from professional work, he is also a passionate music
                 educator who mentors aspiring musicians and sound engineers with
                 practical industry-focused training.
-              </p>
+              </p> */}
             </div>
           </div>
         </div>
