@@ -2,7 +2,6 @@ import bg from '../assets/4/overlay.png'
 import bubble from '../webP Static/Films/bubble.webp'
 
 import camer from '../webP Static/Films/camer.webp'
-import img from '../assets/4/img.png'
 import anmol from '../webP Static/Intero/anmol.webp'
 import audio from '../webP Static/Films/audioproduction.webp'
 
