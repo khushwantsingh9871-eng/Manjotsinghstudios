@@ -1,4 +1,5 @@
 import { Suspense, lazy, useContext } from 'react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import Intero from './component/Intero.jsx'
 import './App.css'
 import UserContext from './context/userContext.jsx'
@@ -55,6 +56,7 @@ function App() {
           <Section />
         </Suspense>
       ))}
+      <SpeedInsights />
     </div>
   )
 }
