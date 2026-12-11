@@ -1,6 +1,6 @@
 
 import bg from '../webP Static/Projects/overlay.webp'
-import portfoli from '../webP Static/projects/portfoli.webp'
+import portfoli from '../webP Static/Projects/portfoli.webp'
 import project from '../webP Static/Projects/projects.webp'
 
 
