@@ -1,8 +1,6 @@
 
-import bg from '../assets/11/bg.png'
 import anmol from '../webP Static/Intero/anmol.webp'
 import txt from '../webP Static/Last/txt.webp'
-import img from '../assets/11/img.png'
 import mail from '../webP Static/Last/mail.webp'
 import insta from '../webP Static/Last/instagram.webp'
 import headphone from '../webP Static/Last/headphone.webp'

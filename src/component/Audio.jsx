@@ -1,12 +1,7 @@
-import React from 'react'
 import bg from '../webP Static/Audio/overlay.webp'
 import audioTxt from '../webP Static/Audio/audio.webp'
 import production from '../webP Static/Audio/production.webp'
-import img1 from "../assets/9/img1.png"
-import img2 from "../assets/9/img2.png"
-import img3 from "../assets/9/img3.png"
-import img4 from "../assets/9/img4.png"
-import img5 from "../assets/9/img5.png"
+
 
 import { sanityClient } from '../lib/sanity'
 import  ImageUrlBuilder  from '@sanity/image-url'

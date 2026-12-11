@@ -1,4 +1,3 @@
-import React from 'react'
 import bg from '../assets/4/overlay.png'
 import bubble from '../webP Static/Films/bubble.webp'
 

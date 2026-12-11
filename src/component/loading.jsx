@@ -1,4 +1,3 @@
-import React from 'react';
 import anmol from '../webP Static/Intero/anmol.webp';
 
 const EQUALIZER_BARS = [
