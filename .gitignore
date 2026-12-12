@@ -45,4 +45,4 @@ build/
 "@ | Out-File -Encoding utf8 .gitignore
 
 src/assets
-src/webPStatic
+src/1
