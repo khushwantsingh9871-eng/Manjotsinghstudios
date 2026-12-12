@@ -1,7 +1,7 @@
 
 import bg from '../avif/Parts/overlay.avif'
-import background from '../avif/Background/background.avif'
-import score from '../avif/Background/score.avif'
+import background from '../avif/background/background.avif'
+import score from '../avif/background/score.avif'
 
 
 // import { sanityClient } from '../lib/sanity'
