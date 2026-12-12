@@ -45,6 +45,4 @@ build/
 "@ | Out-File -Encoding utf8 .gitignore
 
 src/assets
-src/1
-
-src/webP Static
+src/webPStatic
