@@ -1,5 +1,5 @@
 
-import bg from '../avif/Parts/overlay.avif'
+import bg from '../avif/background/overlay.avif'
 import background from '../avif/background/background.avif'
 import score from '../avif/background/score.avif'
 

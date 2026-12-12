@@ -1,7 +1,7 @@
 import React from 'react'
 
 
-import bg from '../avif/Parts/overlay.avif'
+import bg from '../avif/Coaching/overlay.avif'
 import coaching from '../avif/Coaching/coaching.avif'
 import anmol from '../avif/Intero/anmol.avif'
 
