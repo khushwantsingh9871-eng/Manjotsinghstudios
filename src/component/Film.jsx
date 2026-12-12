@@ -2,7 +2,7 @@ import bg from '../avif/Parts/overlay.avif'
 import bubble from '../avif/Films/bubble.avif'
 
 import camer from '../avif/Films/camera.avif'
-import audio from '../webPStatic/Films/audioproduction.webp'
+import audio from '../avif/Films/audioproduction.avif'
 
 import { usePortfolio } from '../context/PortfolioContext'
 

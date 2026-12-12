@@ -2,8 +2,8 @@ import React from 'react'
 
 
 import bg from '../avif/Parts/overlay.avif'
-import coaching from '../webPStatic/Coaching/coaching.webp'
-import anmol from '../webPStatic/Intero/anmol.webp'
+import coaching from '../avif/Coaching/coaching.avif'
+import anmol from '../avif/Intero/anmol.avif'
 
 import { sanityClient } from '../lib/sanity'
 import  ImageUrlBuilder  from '@sanity/image-url'

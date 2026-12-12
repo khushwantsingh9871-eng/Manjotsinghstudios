@@ -1,6 +1,6 @@
 import bg from '../avif/Audio/overlay.avif'
 import audioTxt from '../avif/Audio/audio.avif'
-import production from '../webPStatic/Audio/production.webp'
+import production from '../avif/Audio/production_converted.avif'
 
 
 // import { sanityClient } from '../lib/sanity'
