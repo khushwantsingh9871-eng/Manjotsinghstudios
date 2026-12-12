@@ -1,4 +1,4 @@
-import bg from '../avif/Parts/overlay.avif'
+import bg from '../avif/Mixing/overlay.avif'
 import headphone from '../avif/Mixing/headphone.avif'
 import speaker from '../avif/Mixing/speaker.avif'
 
