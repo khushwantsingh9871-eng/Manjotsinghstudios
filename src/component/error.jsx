@@ -1,5 +1,5 @@
 import React from 'react';
-import anmol from '../webP Static/Intero/anmol.webp';
+import anmol from '../avif/Intero/anmol.avif';
 import { usePortfolio } from '../context/PortfolioContext';
 
 export const PORTFOLIO_DATA_SOURCES = [

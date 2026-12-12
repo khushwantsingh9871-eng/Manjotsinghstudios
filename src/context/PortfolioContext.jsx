@@ -22,7 +22,7 @@ export function PortfolioProvider({ children }) {
       .fetch(PORTFOLIO_QUERY)
       .then((result) => {
         setData(result);
-        console.log(result)
+        // console.log(result)
       })
       .catch((err) => {
         console.error("Sanity API Error:", err);

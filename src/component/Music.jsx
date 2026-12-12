@@ -1,22 +1,23 @@
 
-import anmol from '../webP Static/Intero/anmol.webp'
-import buzz from '../webP Static/Music/speak.webp'
+import anmol from '../avif/Intero/anmol.avif'
+import buzz from '../avif/Music/speak.avif'
 
 
 
-import { sanityClient } from '../lib/sanity'
-import  ImageUrlBuilder  from '@sanity/image-url'
+// import { sanityClient } from '../lib/sanity'
+// import  ImageUrlBuilder  from '@sanity/image-url'
 
-const builder =  ImageUrlBuilder(sanityClient)
+// const builder =  ImageUrlBuilder(sanityClient)
 
-function urlFor(source){
-  return builder.image(source)
-}
+// function urlFor(source){
+//   return builder.image(source)
+// }
+import { urlFor } from '../lib/sanity'
 
 import { usePortfolio } from '../context/PortfolioContext'
 function Music() {
 
-  const{data,loading,error} = usePortfolio()
+  const{data} = usePortfolio()
     
       const music = data.music
   return (

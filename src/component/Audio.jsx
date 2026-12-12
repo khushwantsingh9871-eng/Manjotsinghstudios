@@ -1,23 +1,24 @@
-import bg from '../webP Static/Audio/overlay.webp'
-import audioTxt from '../webP Static/Audio/audio.webp'
-import production from '../webP Static/Audio/production.webp'
+import bg from '../avif/Audio/overlay.avif'
+import audioTxt from '../avif/Audio/audio.avif'
+import production from '../webPStatic/Audio/production.webp'
 
 
-import { sanityClient } from '../lib/sanity'
-import  ImageUrlBuilder  from '@sanity/image-url'
+// import { sanityClient } from '../lib/sanity'
+// import  ImageUrlBuilder  from '@sanity/image-url'
 
-const builder =  ImageUrlBuilder(sanityClient)
+// const builder =  ImageUrlBuilder(sanityClient)
 
-function urlFor(source){
-  return builder.image(source)
-}
+// function urlFor(source){
+//   return builder.image(source)
+// }
+import { urlFor } from '../lib/sanity'
 
 import { usePortfolio } from '../context/PortfolioContext'
 
 
 function Audio() {
 
-  const {data,loading,error} = usePortfolio()
+  const {data} = usePortfolio()
       
           const audio = data.audio
 

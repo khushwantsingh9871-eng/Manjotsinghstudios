@@ -1,9 +1,9 @@
 import React from 'react'
 
 
-import bg from '../webP Static/Coaching/overlay.webp'
-import coaching from '../webP Static/Coaching/coaching.webp'
-import anmol from '../webP Static/Intero/anmol.webp'
+import bg from '../avif/Parts/overlay.avif'
+import coaching from '../webPStatic/Coaching/coaching.webp'
+import anmol from '../webPStatic/Intero/anmol.webp'
 
 import { sanityClient } from '../lib/sanity'
 import  ImageUrlBuilder  from '@sanity/image-url'
@@ -11,20 +11,20 @@ import  ImageUrlBuilder  from '@sanity/image-url'
 const builder =  ImageUrlBuilder(sanityClient)
 
 function urlFor(source){
-  return builder.image(source)
+  return builder.image(source).auto('format').quality(20).url();
 }
 
 import { usePortfolio } from '../context/PortfolioContext'
 
 function Coaching() {
 
-    const {data,loading,error} = usePortfolio()
+    const {data} = usePortfolio()
         
             const coachingData = data.coaching
 
   return (
     <div id='coaching' className='overflow-hidden'>
-        <div className='relative flex justify-center items-center w-full h-[240px] xs:h-[300px] sm:h-[400px] md:h-[520px] lg:h-[620px] xl:h-[800px] 2xl:h-[1200px] 3xl:h-screen'>
+        <div className='relative flex justify-center items-center w-full h-[240px] xs:h-[300px] sm:h-[400px] md:h-[520px] lg:h-[620px] xl:h-[800px] 2xl:h-[900px] 3xl:h-screen'>
 
             <img loading="lazy" decoding="async" className='bg-black absolute top-0 left-0 w-full h-full' src={bg} alt="" />
             <img loading="lazy" decoding="async" className='absolute w-[15%] top-4 left-2' src={anmol} alt="" />

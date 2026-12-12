@@ -1,23 +1,23 @@
-import bg from '../webP Static/Films/overlay.webp'
-import bubble from '../webP Static/Films/bubble.webp'
+import bg from '../avif/Parts/overlay.avif'
+import bubble from '../avif/Films/bubble.avif'
 
-import camer from '../webP Static/Films/camer.webp'
-import anmol from '../webP Static/Intero/anmol.webp'
-import audio from '../webP Static/Films/audioproduction.webp'
+import camer from '../avif/Films/camera.avif'
+import audio from '../webPStatic/Films/audioproduction.webp'
 
 import { usePortfolio } from '../context/PortfolioContext'
 
-import { sanityClient } from '../lib/sanity'
-import  ImageUrlBuilder  from '@sanity/image-url'
+// import { sanityClient } from '../lib/sanity'
+// import  ImageUrlBuilder  from '@sanity/image-url'
 
-const builder =  ImageUrlBuilder(sanityClient)
+// const builder =  ImageUrlBuilder(sanityClient)
 
-function urlFor(source){
-  return builder.image(source)
-}
+// function urlFor(source){
+//   return builder.image(source)
+// }
+import { urlFor } from '../lib/sanity'
 
 function Film() {
-    const{data,loading,error} = usePortfolio()
+    const{data} = usePortfolio()
     
   return (
     <div className='w-screen relative flex items-center justify-center overflow-hidden'>
@@ -30,7 +30,7 @@ function Film() {
         {/* left */}
         <div className='flex flex-col w-[65%] max-sm:w-full h-[100%] max-sm:h-[220px] relative'>
            <img loading="lazy" decoding="async" className='absolute w-[40vw] max-sm:w-[70vw] object-cover top-28 max-sm:top-10 left-16 max-sm:left-4' src={bubble} alt="" />
-            <img loading="lazy" decoding="async" className='absolute w-[14vw] max-sm:w-[28vw] top-20 max-sm:top-4 left-1' src={anmol} alt="" />
+            {/* <img loading="lazy" decoding="async" className='absolute w-[14vw] max-sm:w-[28vw] top-20 max-sm:top-4 left-1' src={anmol} alt="" /> */}
             <img loading="lazy" decoding="async" className='absolute w-[24vw] max-sm:w-[45vw] z-20 top-[90px] max-sm:top-6 max-sm:left-[2%] left-[5%]' src={camer} alt="" />
             <img loading="lazy" decoding="async" className='absolute z-10 w-[25vw] max-sm:w-[45vw] h-[18vw] max-sm:h-[32vw] object-cover top-28 max-sm:top-14 rotate-6 md:left-[42%] sm:left-[48%] max-sm:left-[45%] rounded-2xl' src={urlFor(data.Films.img)} alt="" />
             <div className='absolute inline text-white 2xl:text-8xl xl:text-7xl lg:text-6xl md:text-4xl sm:text-3xl max-sm:text-2xl font-extrabold   xl:top-[29vw] lg:top-[34vw] sm:top-[40vw] max-sm:top-[450px]  lg:left-20 max-sm:right-4'>

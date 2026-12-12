@@ -1,30 +1,24 @@
-import bg from '../webP Static/Parts/bg.webp'
-import overlay from '../webP Static/Parts/overlay.webp'
+import bg from '../avif/Parts/bg.avif'
+import overlay from '../avif/Parts/overlay.avif'
 
-import arowup from '../webP Static/Parts/arowup.webp'
+import arowup from '../avif/Parts/arowup.avif'
 
 import { usePortfolio } from '../context/PortfolioContext'
 
-// import { sanityClient } from '../lib/sanity'
-// import imageUrlBuilder from '@sanity/image-url'
+// import { sanityClient } from '../lib/sanity';
+// import imageUrlBuilder from '@sanity/image-url';
 
-// const builder = imageUrlBuilder(sanityClient)
-// function urlFor(source){
-//   return builder.image(source)
+// const builder = imageUrlBuilder(sanityClient);
+
+// export function urlFor(source) {
+//   return builder.image(source);
 // }
-import { sanityClient } from '../lib/sanity';
-import imageUrlBuilder from '@sanity/image-url';
-
-const builder = imageUrlBuilder(sanityClient);
-
-export function urlFor(source) {
-  return builder.image(source);
-}
+import { urlFor } from '../lib/sanity'
 
 
 function Parts() {
   
-  const{data,loading,error} = usePortfolio()
+  const{data} = usePortfolio()
       
       
   

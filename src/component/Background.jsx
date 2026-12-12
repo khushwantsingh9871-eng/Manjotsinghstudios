@@ -1,23 +1,24 @@
 
-import bg from '../webP Static/Background/overlay.webp'
-import background from '../webP Static/Background/background.webp'
-import score from '../webP Static/Background/score.webp'
+import bg from '../avif/Parts/overlay.avif'
+import background from '../avif/Background/background.avif'
+import score from '../avif/Background/score.avif'
 
 
-import { sanityClient } from '../lib/sanity'
-import  ImageUrlBuilder  from '@sanity/image-url'
+// import { sanityClient } from '../lib/sanity'
+// import  ImageUrlBuilder  from '@sanity/image-url'
 
-const builder =  ImageUrlBuilder(sanityClient)
+// const builder =  ImageUrlBuilder(sanityClient)
 
-function urlFor(source){
-  return builder.image(source)
-}
+// function urlFor(source){
+//   return builder.image(source)
+// }
+import { urlFor } from '../lib/sanity'
 
 import { usePortfolio } from '../context/PortfolioContext'
 
 function Background() {
 
-  const {data,loading,error} = usePortfolio()
+  const {data} = usePortfolio()
     
         const backgroundData = data.background
 

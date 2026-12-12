@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react'
-import overlay from '../webP Static/Manjot/overlay.webp'
-import line from '../webP Static/Manjot/line.webp'
-import hello from '../webP Static/Manjot/hello.webp'
+import overlay from '../avif/Manjot/overlay.avif'
+import line from '../avif/Manjot/line.avif'
+import hello from '../avif/Manjot/helloimg.avif'
 import AboutPopup from './AboutPopup';
 
 import { sanityClient } from '../lib/sanity';
@@ -10,8 +10,11 @@ import imageUrlBuilder from '@sanity/image-url';
 const builder = imageUrlBuilder(sanityClient);
 
 function urlFor(source) {
-  return builder.image(source);
+  return builder.image(source).quality(40).auto('format').url();
 }
+// import { urlFor } from '../lib/sanity'
+
+
 import { usePortfolio } from '../context/PortfolioContext'
 
 function Manjot() {

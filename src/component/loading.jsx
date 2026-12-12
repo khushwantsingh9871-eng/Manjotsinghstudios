@@ -1,4 +1,4 @@
-import anmol from '../webP Static/Intero/anmol.webp';
+import anmol from '../avif/Intero/anmol.avif';
 
 const EQUALIZER_BARS = [
   { height: 'h-4', delay: '0ms' },

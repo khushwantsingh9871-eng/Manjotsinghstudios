@@ -1,22 +1,23 @@
 import React, { useContext, useEffect, useState } from 'react'
-import img2 from '../webP Static/Intero/topP.webp'
-import arow from '../webP Static/Intero/arowright.webp'
-import overlayarow from '../webP Static/Intero/element.webp'
-import anmol from '../webP Static/Intero/anmol.webp'
-import insta from '../webP Static/Intero/instagram.webp'
+import top from '../avif/Intero/top.avif'
+import arow from '../avif/Intero/arowright.avif'
+import overlayarow from '../avif/Intero/element.avif'
+import anmol from '../avif/Intero/anmol.avif'
+import insta from '../avif/Last/instagram.avif'
 import Contact from './Contact'
 
 import UserContext from '../context/userContext'
 import { usePortfolio } from '../context/PortfolioContext'
 
-import { sanityClient } from '../lib/sanity'
-import imageUrlBuilder from '@sanity/image-url'
+// import { sanityClient } from '../lib/sanity'
+// import imageUrlBuilder from '@sanity/image-url'
 
-// link to image
-const builder = imageUrlBuilder(sanityClient)
-function urlFor(source) {
-  return builder.image(source)
-}
+// // link to image
+// const builder = imageUrlBuilder(sanityClient)
+// function urlFor(source) {
+//   return builder.image(source)
+// }
+import { urlFor } from '../lib/sanity'
 
 const SPOTIFY_URL =
   'https://open.spotify.com/artist/4fYkJEH7XCcWDuESnLBL6V?si=pU9PGywrQvWCSoAK0Tgbxw'
@@ -66,7 +67,7 @@ function Intero() {
   }
 
   return (
-    <div id="intero" className="overflow-hidden w-full relative">
+    <div id="intero" className="overflow-hidden w-full  relative">
       <Contact />
 
       {/* Bottom-right floating action stack: Spotify (lg+) + Back to Top */}
@@ -106,15 +107,16 @@ function Intero() {
       <div className="relative flex h-[600px] sm:h-[700px] md:min-h-[80vh] lg:min-h-screen w-full items-center justify-center bg-cover bg-center">
         {/* Background layers */}
         <img
-          className="absolute top-0 left-0 h-full w-full object-cover"
+          className="absolute top-0 left-0 h-full w-full  object-cover"
           src={urlFor(siteSettings.backgroundImage)}
           alt=""
+          
           fetchPriority="high"
         />
 
         <img
           className="absolute top-0 bg-[#00000034] left-0 h-full w-full object-cover"
-          src={img2}
+          src={top}
           alt=""
         />
 
@@ -455,9 +457,10 @@ function Intero() {
               gap-3
               sm:gap-4
               md:gap-5
+              
               lg:mt-12     
               lg:w-[270px]
-              lg:shrink-0
+              
               lg:items-end
               lg:gap-12
               lg:pr-6
@@ -467,7 +470,7 @@ function Intero() {
               xl:pr-4
 
               2xl:w-[320px]
-              2xl:gap-16
+              2xl:gap-12
               2xl:pr-0
 
               3xl:w-[360px]
@@ -502,6 +505,7 @@ function Intero() {
 
                   md:py-2.5
                   md:text-xl
+
 
                   xl:max-w-[280px]
                   xl:py-3
